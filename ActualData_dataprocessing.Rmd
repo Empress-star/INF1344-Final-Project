@@ -1,0 +1,107 @@
+---
+title: "Date cleaning"
+output: html_notebook
+---
+
+Dataset URL: https://www.kaggle.com/datasets/nomansiddiqui1010/professional-boxers-dataset-with-records?resource=download
+
+```{r}
+boxing <- read.csv("BoxRec Boxers Data.csv", header = TRUE, sep = ",")
+
+nrow(boxing)
+```
+Explore data set
+
+```{r}
+colnames(boxing)
+```
+```{r}
+# drop unnecessary cols
+
+clean_boxing <- boxing[, !(names(boxing) %in% c("picture_link", "Wikipedia_Link", "Birth.Name", "Alias", "Residence", "Birth.Place", "vada", "titles","rating"))]
+
+colnames(clean_boxing)
+```
+Fixing formatting for height and reach
+
+```{r}
+# split at slash
+clean_boxing$Height <- sub(".*/", "", clean_boxing$Height)
+
+# trim whitespace (including weird whitspace from data scraping)
+clean_boxing$Height <- trimws(clean_boxing$Height, whitespace = "[\\h\\v]")
+
+# drop cm
+clean_boxing$Height <- as.numeric(substr(clean_boxing$Height, 1, nchar(clean_boxing$Height) - 2))
+
+```
+```{r}
+  
+
+# split at slash
+clean_boxing$Reach <- sub(".*/", "", clean_boxing$Reach)
+
+# trim whitespace (including weird whitespace from data scraping)
+clean_boxing$Reach <- trimws(clean_boxing$Reach, whitespace = "[\\h\\v]")
+
+# drop cm
+clean_boxing$Reach <- as.numeric(substr(clean_boxing$Reach, 1, nchar(clean_boxing$Reach) - 2))
+```
+
+Transforming career to career length then drop career
+
+```{r}
+# split year by hyphen and substract first from second
+years_split <- strsplit(clean_boxing$Career, "-")
+
+clean_boxing$Career_length <- sapply(years_split, function(x) {
+  as.numeric(x[2]) - as.numeric(x[1])
+})
+
+clean_boxing <- clean_boxing[colnames(clean_boxing) != "Career"]
+head(clean_boxing$Career_length)
+```
+Drop percentage from KO
+```{r}
+# remove % from KO
+clean_boxing$KOs <- as.numeric(sub("%", "", clean_boxing$KOs))
+
+head(clean_boxing$KOs)
+```
+Split into two datasets and export to CSV
+```{r}
+# first dataset: drop all empty reach, height and stance
+boxing_final_drop <- clean_boxing[clean_boxing$Stance != "" &
+                                    clean_boxing$Height != "" &
+                                    clean_boxing$Reach != "", ]
+boxing_final_drop <- boxing_final_drop[!is.na(boxing_final_drop$Name), ]
+
+write.csv(boxing_final_drop, "clean_boxing_data_missing_dropped.csv",
+          row.names = FALSE)
+```
+
+rule for second csv: for rows missing reach, group by heigh and calculate the median reach by each height, and use that to impute
+
+remove empty stances and height for ease
+```{r}
+boxing_imputted <- clean_boxing[clean_boxing$Stance != "" &
+                                  !is.na(clean_boxing$Height), ]
+
+nrow(boxing_imputted)
+```
+impute and drop values still missing
+```{r}
+medians <- tapply(boxing_imputted$Reach, boxing_imputted$Height, median, na.rm = TRUE)
+
+matched <- match(boxing_imputted$Height, names(medians))
+
+boxing_imputted$Reach_imp <- ifelse(is.na(boxing_imputted$Reach), medians[matched], boxing_imputted$Reach)
+
+boxing_final_imp <- boxing_imputted[!is.na(boxing_imputted$Reach_imp), ]
+
+nrow(boxing_final_imp)
+
+write.csv(boxing_final_imp, "clean_boxing_data_imputted.csv", row.names = FALSE)
+
+```
+
