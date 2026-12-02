@@ -1,0 +1,23 @@
+---
+title: "OLS regression"
+output: html_notebook
+---
+
+Set correct dir
+
+```{r}
+getwd()
+```
+```{r}
+setwd("../INF1344-Final-Project/INF1344-Final-Project")
+```
+ 
+Load CSVs
+```{r}
+boxing <- read.csv("clean_boxing_data_missing_dropped.csv", header = TRUE, sep = ",")
+
+boxing_imputted <- read.csv("clean_boxing_data_imputted.csv", header = TRUE, sep = ",")
+
+nrow(boxing); nrow(boxing_imputted)
+```
+
