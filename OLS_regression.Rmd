@@ -20,4 +20,44 @@ boxing_imputted <- read.csv("clean_boxing_data_imputted.csv", header = TRUE, sep
 
 nrow(boxing); nrow(boxing_imputted)
 ```
+```{r}
+colnames(boxing)
+```
+
+DV = KOs
+IV = Reach
+CONTROL = Stance, Career_length, division, sex, height
+
+```{r}
+# convert stance division and sex to factor
+boxing$Stance <- as.factor(boxing$Stance)
+boxing$division <- as.factor(boxing$division)
+
+# check what it set as reference
+levels(boxing$Stance)
+levels(boxing$division)
+```
+```{r}
+# OLS of boxing
+M_boxing <- lm(KOs ~ Reach + Stance + Career_length + division, data = boxing)
+
+summary(M_boxing)
+```
+BOXING IMPUTTED
+```{r}
+# convert stance division and sex to factor
+boxing_imputted$Stance <- as.factor(boxing_imputted$Stance)
+boxing_imputted$division <- as.factor(boxing_imputted$division)
+
+# check what it set as reference
+levels(boxing_imputted$Stance)
+levels(boxing_imputted$division)
+```
+```{r}
+# OLS of boxing_imputted
+M_boxing_imputted <- lm(KOs ~ Reach_imp + Stance + Career_length + division, data = boxing_imputted)
+
+summary(M_boxing_imputted)
+```
+NEITHER IS SIGNIFICANT AT ALL. NOTHING IS SIGNIFICANT.
 

@@ -1789,10 +1789,196 @@ nrow(boxing); nrow(boxing_imputted)</code></pre>
 [1] 295</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjlzYm1GdFpYTW9ZbTk0YVc1bktWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxuY29sbmFtZXMoYm94aW5nKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29sbmFtZXMoYm94aW5nKVxuYGBgIn0= -->
+<pre class="r"><code>colnames(boxing)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiIFsxXSBcIk5hbWVcIiAgICAgICAgICBcImRpdmlzaW9uXCIgICAgIFxuIFszXSBcImJvdXRzXCIgICAgICAgICBcInJvdW5kc1wiICAgICAgIFxuIFs1XSBcIktPc1wiICAgICAgICAgICBcIkRlYnV0XCIgICAgICAgIFxuIFs3XSBcIklEXCIgICAgICAgICAgICBcInNleFwiICAgICAgICAgIFxuIFs5XSBcIkFnZVwiICAgICAgICAgICBcIk5hdGlvbmFsaXR5XCIgIFxuWzExXSBcIlN0YW5jZVwiICAgICAgICBcIkhlaWdodFwiICAgICAgIFxuWzEzXSBcIlJlYWNoXCIgICAgICAgICBcIldpblwiICAgICAgICAgIFxuWzE1XSBcIkxvc2VcIiAgICAgICAgICBcIkRyYXdcIiAgICAgICAgIFxuWzE3XSBcIkNhcmVlcl9sZW5ndGhcIlxuIn0= -->
+<pre><code> [1] &quot;Name&quot;          &quot;division&quot;     
+ [3] &quot;bouts&quot;         &quot;rounds&quot;       
+ [5] &quot;KOs&quot;           &quot;Debut&quot;        
+ [7] &quot;ID&quot;            &quot;sex&quot;          
+ [9] &quot;Age&quot;           &quot;Nationality&quot;  
+[11] &quot;Stance&quot;        &quot;Height&quot;       
+[13] &quot;Reach&quot;         &quot;Win&quot;          
+[15] &quot;Lose&quot;          &quot;Draw&quot;         
+[17] &quot;Career_length&quot;</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
+<p>DV = KOs IV = Reach CONTROL = Stance, Career_length, division, sex,
+height</p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJqYjI1MlpYSjBJSE4wWVc1alpTQmthWFpwYzJsdmJpQmhibVFnYzJWNElIUnZJR1poWTNSdmNseHVZbTk0YVc1bkpGTjBZVzVqWlNBOExTQmhjeTVtWVdOMGIzSW9ZbTk0YVc1bkpGTjBZVzVqWlNsY2JtSnZlR2x1WnlSa2FYWnBjMmx2YmlBOExTQmhjeTVtWVdOMGIzSW9ZbTk0YVc1bkpHUnBkbWx6YVc5dUtWeHVZbTk0YVc1bkpITmxlQ0E4TFNCaGN5NW1ZV04wYjNJb1ltOTRhVzVuSkhObGVDbGNibHh1SXlCamFHVmpheUIzYUdGMElHbDBJSE5sZENCaGN5QnlaV1psY21WdVkyVmNibXhsZG1Wc2N5aGliM2hwYm1ja1UzUmhibU5sS1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG4jIGNvbnZlcnQgc3RhbmNlIGRpdmlzaW9uIGFuZCBzZXggdG8gZmFjdG9yXG5ib3hpbmckU3RhbmNlIDwtIGFzLmZhY3Rvcihib3hpbmckU3RhbmNlKVxuYm94aW5nJGRpdmlzaW9uIDwtIGFzLmZhY3Rvcihib3hpbmckZGl2aXNpb24pXG5ib3hpbmckc2V4IDwtIGFzLmZhY3Rvcihib3hpbmckc2V4KVxuXG4jIGNoZWNrIHdoYXQgaXQgc2V0IGFzIHJlZmVyZW5jZVxubGV2ZWxzKGJveGluZyRTdGFuY2UpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBjb252ZXJ0IHN0YW5jZSBkaXZpc2lvbiBhbmQgc2V4IHRvIGZhY3RvclxuYm94aW5nJFN0YW5jZSA8LSBhcy5mYWN0b3IoYm94aW5nJFN0YW5jZSlcbmJveGluZyRkaXZpc2lvbiA8LSBhcy5mYWN0b3IoYm94aW5nJGRpdmlzaW9uKVxuYm94aW5nJHNleCA8LSBhcy5mYWN0b3IoYm94aW5nJHNleClcblxuIyBjaGVjayB3aGF0IGl0IHNldCBhcyByZWZlcmVuY2VcbmxldmVscyhib3hpbmckU3RhbmNlKVxuYGBgIn0= -->
+<pre class="r"><code># convert stance division and sex to factor
+boxing$Stance &lt;- as.factor(boxing$Stance)
+boxing$division &lt;- as.factor(boxing$division)
+boxing$sex &lt;- as.factor(boxing$sex)
+
+# check what it set as reference
+levels(boxing$Stance)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiWzFdIFwib3J0aG9kb3hcIiBcInNvdXRocGF3XCJcbiJ9 -->
+<pre><code>[1] &quot;orthodox&quot; &quot;southpaw&quot;</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR1YyWld4ektHSnZlR2x1WnlSa2FYWnBjMmx2YmlsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5sZXZlbHMoYm94aW5nJGRpdmlzaW9uKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGV2ZWxzKGJveGluZyRkaXZpc2lvbilcbmBgYCJ9 -->
+<pre class="r"><code>levels(boxing$division)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiIFsxXSBcImJhbnRhbVwiICAgICAgICBcImNydWlzZXJcIiAgICAgIFxuIFszXSBcImZlYXRoZXJcIiAgICAgICBcImZseVwiICAgICAgICAgIFxuIFs1XSBcImhlYXZ5XCIgICAgICAgICBcImxpZ2h0XCIgICAgICAgIFxuIFs3XSBcImxpZ2h0IGZseVwiICAgICBcImxpZ2h0IGhlYXZ5XCIgIFxuIFs5XSBcIm1pZGRsZVwiICAgICAgICBcIm1pbmltdW1cIiAgICAgIFxuWzExXSBcInN1cGVyIGJhbnRhbVwiICBcInN1cGVyIGZlYXRoZXJcIlxuWzEzXSBcInN1cGVyIGZseVwiICAgICBcInN1cGVyIGxpZ2h0XCIgIFxuWzE1XSBcInN1cGVyIG1pZGRsZVwiICBcInN1cGVyIHdlbHRlclwiIFxuWzE3XSBcIndlbHRlclwiICAgICAgIFxuIn0= -->
+<pre><code> [1] &quot;bantam&quot;        &quot;cruiser&quot;      
+ [3] &quot;feather&quot;       &quot;fly&quot;          
+ [5] &quot;heavy&quot;         &quot;light&quot;        
+ [7] &quot;light fly&quot;     &quot;light heavy&quot;  
+ [9] &quot;middle&quot;        &quot;minimum&quot;      
+[11] &quot;super bantam&quot;  &quot;super feather&quot;
+[13] &quot;super fly&quot;     &quot;super light&quot;  
+[15] &quot;super middle&quot;  &quot;super welter&quot; 
+[17] &quot;welter&quot;       </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR1YyWld4ektHSnZlR2x1WnlSelpYZ3BYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbmxldmVscyhib3hpbmckc2V4KVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGV2ZWxzKGJveGluZyRzZXgpXG5gYGAifQ== -->
+<pre class="r"><code>levels(boxing$sex)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiWzFdIFwibWFsZVwiXG4ifQ== -->
+<pre><code>[1] &quot;male&quot;</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJQVEZNZ2IyWWdZbTk0YVc1blhHNU5YMkp2ZUdsdVp5QThMU0JzYlNoTFQzTWdmaUJTWldGamFDQXJJRk4wWVc1alpTQXJJRU5oY21WbGNsOXNaVzVuZEdnZ0t5QmthWFpwYzJsdmJpd2daR0YwWVNBOUlHSnZlR2x1WnlsY2JseHVjM1Z0YldGeWVTaE5YMkp2ZUdsdVp5bGNibUJnWUNKOSAtLT5cblxuYGBgclxuIyBPTFMgb2YgYm94aW5nXG5NX2JveGluZyA8LSBsbShLT3MgfiBSZWFjaCArIFN0YW5jZSArIENhcmVlcl9sZW5ndGggKyBkaXZpc2lvbiwgZGF0YSA9IGJveGluZylcblxuc3VtbWFyeShNX2JveGluZylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBPTFMgb2YgYm94aW5nXG5NX2JveGluZyA8LSBsbShLT3MgfiBSZWFjaCArIFN0YW5jZSArIENhcmVlcl9sZW5ndGggKyBkaXZpc2lvbiwgZGF0YSA9IGJveGluZylcblxuc3VtbWFyeShNX2JveGluZylcbmBgYCJ9 -->
+<pre class="r"><code># OLS of boxing
+M_boxing &lt;- lm(KOs ~ Reach + Stance + Career_length + division, data = boxing)
+
+summary(M_boxing)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IEtPcyB+IFJlYWNoICsgU3RhbmNlICsgQ2FyZWVyX2xlbmd0aCArIGRpdmlzaW9uLCBcbiAgICBkYXRhID0gYm94aW5nKVxuXG5SZXNpZHVhbHM6XG4gICAgTWluICAgICAgMVEgIE1lZGlhbiAgICAgIDNRICAgICBNYXggXG4tNDkuMzM5IC0xMC41OTcgICAxLjUzMiAgMTEuNzE4ICAzNi40NDkgXG5cbkNvZWZmaWNpZW50czpcbiAgICAgICAgICAgICAgICAgICAgICBFc3RpbWF0ZSBTdGQuIEVycm9yIHQgdmFsdWUgUHIoPnx0fClcbihJbnRlcmNlcHQpICAgICAgICAgICAgMjYuMTE2NyAgICAzNi4wNjY3ICAgMC43MjQgICAgMC40NzBcblJlYWNoICAgICAgICAgICAgICAgICAgIDAuMjA1MCAgICAgMC4yMTEyICAgMC45NzEgICAgMC4zMzNcblN0YW5jZXNvdXRocGF3ICAgICAgICAgIDEuNDIwMiAgICAgMi43NTEwICAgMC41MTYgICAgMC42MDZcbkNhcmVlcl9sZW5ndGggICAgICAgICAgLTAuMjkxNiAgICAgMC4zNDc4ICAtMC44MzggICAgMC40MDNcbmRpdmlzaW9uY3J1aXNlciAgICAgICAgIDMuMzg4OCAgICAxMC4yNzUyICAgMC4zMzAgICAgMC43NDJcbmRpdmlzaW9uZmVhdGhlciAgICAgICAgLTAuNTI1OSAgICAgNi41OTQwICAtMC4wODAgICAgMC45MzdcbmRpdmlzaW9uZmx5ICAgICAgICAgICAgIDAuMjcwNiAgICAgOC4xMTAxICAgMC4wMzMgICAgMC45NzNcbmRpdmlzaW9uaGVhdnkgICAgICAgICAgMTIuODg2MyAgICAxMC4zMTcxICAgMS4yNDkgICAgMC4yMTNcbmRpdmlzaW9ubGlnaHQgICAgICAgICAgIDMuODMyOSAgICAgNi4zMjU4ICAgMC42MDYgICAgMC41NDVcbmRpdmlzaW9ubGlnaHQgZmx5ICAgICAgIDguMDc5MyAgICAgOS44NjczICAgMC44MTkgICAgMC40MTRcbmRpdmlzaW9ubGlnaHQgaGVhdnkgICAgMTIuNzc3NyAgICAxMC4yMjQ3ICAgMS4yNTAgICAgMC4yMTNcbmRpdmlzaW9ubWlkZGxlICAgICAgICAgIDEuNzY4NSAgICAgOS40ODI2ICAgMC4xODYgICAgMC44NTJcbmRpdmlzaW9ubWluaW11bSAgICAgICAgMTAuMDQzOCAgICAgOS40NDY5ICAgMS4wNjMgICAgMC4yODlcbmRpdmlzaW9uc3VwZXIgYmFudGFtICAgIDYuMjQzMyAgICAgNy4xOTM4ICAgMC44NjggICAgMC4zODdcbmRpdmlzaW9uc3VwZXIgZmVhdGhlciAgIDQuMjk4NSAgICAgNi41NzIwICAgMC42NTQgICAgMC41MTRcbmRpdmlzaW9uc3VwZXIgZmx5ICAgICAgIDQuNDM5NCAgICAgNy4yOTY0ICAgMC42MDggICAgMC41NDRcbmRpdmlzaW9uc3VwZXIgbGlnaHQgICAgIDYuMTc1OCAgICAgNi4zMDQ5ICAgMC45ODAgICAgMC4zMjlcbmRpdmlzaW9uc3VwZXIgbWlkZGxlICAgIDcuNDQ2MyAgICAgNy45OTMxICAgMC45MzIgICAgMC4zNTNcbmRpdmlzaW9uc3VwZXIgd2VsdGVyICAgIDUuNjk5MSAgICAgNy42NTY1ICAgMC43NDQgICAgMC40NThcbmRpdmlzaW9ud2VsdGVyICAgICAgICAgIDQuMjI4MSAgICAgNy4xNDA4ICAgMC41OTIgICAgMC41NTVcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDE3LjAxIG9uIDE4MSBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuMDg0NjIsXHRBZGp1c3RlZCBSLXNxdWFyZWQ6ICAtMC4wMTE0NyBcbkYtc3RhdGlzdGljOiAwLjg4MDYgb24gMTkgYW5kIDE4MSBERiwgIHAtdmFsdWU6IDAuNjA3M1xuIn0= -->
+<pre><code>
+Call:
+lm(formula = KOs ~ Reach + Stance + Career_length + division, 
+    data = boxing)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-49.339 -10.597   1.532  11.718  36.449 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)            26.1167    36.0667   0.724    0.470
+Reach                   0.2050     0.2112   0.971    0.333
+Stancesouthpaw          1.4202     2.7510   0.516    0.606
+Career_length          -0.2916     0.3478  -0.838    0.403
+divisioncruiser         3.3888    10.2752   0.330    0.742
+divisionfeather        -0.5259     6.5940  -0.080    0.937
+divisionfly             0.2706     8.1101   0.033    0.973
+divisionheavy          12.8863    10.3171   1.249    0.213
+divisionlight           3.8329     6.3258   0.606    0.545
+divisionlight fly       8.0793     9.8673   0.819    0.414
+divisionlight heavy    12.7777    10.2247   1.250    0.213
+divisionmiddle          1.7685     9.4826   0.186    0.852
+divisionminimum        10.0438     9.4469   1.063    0.289
+divisionsuper bantam    6.2433     7.1938   0.868    0.387
+divisionsuper feather   4.2985     6.5720   0.654    0.514
+divisionsuper fly       4.4394     7.2964   0.608    0.544
+divisionsuper light     6.1758     6.3049   0.980    0.329
+divisionsuper middle    7.4463     7.9931   0.932    0.353
+divisionsuper welter    5.6991     7.6565   0.744    0.458
+divisionwelter          4.2281     7.1408   0.592    0.555
+
+Residual standard error: 17.01 on 181 degrees of freedom
+Multiple R-squared:  0.08462,   Adjusted R-squared:  -0.01147 
+F-statistic: 0.8806 on 19 and 181 DF,  p-value: 0.6073</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<p>BOXING IMPUTTED</p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJqYjI1MlpYSjBJSE4wWVc1alpTQmthWFpwYzJsdmJpQmhibVFnYzJWNElIUnZJR1poWTNSdmNseHVZbTk0YVc1blgybHRjSFYwZEdWa0pGTjBZVzVqWlNBOExTQmhjeTVtWVdOMGIzSW9ZbTk0YVc1blgybHRjSFYwZEdWa0pGTjBZVzVqWlNsY2JtSnZlR2x1WjE5cGJYQjFkSFJsWkNSa2FYWnBjMmx2YmlBOExTQmhjeTVtWVdOMGIzSW9ZbTk0YVc1blgybHRjSFYwZEdWa0pHUnBkbWx6YVc5dUtWeHVYRzRqSUdOb1pXTnJJSGRvWVhRZ2FYUWdjMlYwSUdGeklISmxabVZ5Wlc1alpWeHViR1YyWld4ektHSnZlR2x1WjE5cGJYQjFkSFJsWkNSVGRHRnVZMlVwWEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG4jIGNvbnZlcnQgc3RhbmNlIGRpdmlzaW9uIGFuZCBzZXggdG8gZmFjdG9yXG5ib3hpbmdfaW1wdXR0ZWQkU3RhbmNlIDwtIGFzLmZhY3Rvcihib3hpbmdfaW1wdXR0ZWQkU3RhbmNlKVxuYm94aW5nX2ltcHV0dGVkJGRpdmlzaW9uIDwtIGFzLmZhY3Rvcihib3hpbmdfaW1wdXR0ZWQkZGl2aXNpb24pXG5cbiMgY2hlY2sgd2hhdCBpdCBzZXQgYXMgcmVmZXJlbmNlXG5sZXZlbHMoYm94aW5nX2ltcHV0dGVkJFN0YW5jZSlcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBjb252ZXJ0IHN0YW5jZSBkaXZpc2lvbiBhbmQgc2V4IHRvIGZhY3RvclxuYm94aW5nX2ltcHV0dGVkJFN0YW5jZSA8LSBhcy5mYWN0b3IoYm94aW5nX2ltcHV0dGVkJFN0YW5jZSlcbmJveGluZ19pbXB1dHRlZCRkaXZpc2lvbiA8LSBhcy5mYWN0b3IoYm94aW5nX2ltcHV0dGVkJGRpdmlzaW9uKVxuXG4jIGNoZWNrIHdoYXQgaXQgc2V0IGFzIHJlZmVyZW5jZVxubGV2ZWxzKGJveGluZ19pbXB1dHRlZCRTdGFuY2UpXG5gYGAifQ== -->
+<pre class="r"><code># convert stance division and sex to factor
+boxing_imputted$Stance &lt;- as.factor(boxing_imputted$Stance)
+boxing_imputted$division &lt;- as.factor(boxing_imputted$division)
+
+# check what it set as reference
+levels(boxing_imputted$Stance)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiWzFdIFwib3J0aG9kb3hcIiBcInNvdXRocGF3XCJcbiJ9 -->
+<pre><code>[1] &quot;orthodox&quot; &quot;southpaw&quot;</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR1YyWld4ektHSnZlR2x1WjE5cGJYQjFkSFJsWkNSa2FYWnBjMmx2YmlsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5sZXZlbHMoYm94aW5nX2ltcHV0dGVkJGRpdmlzaW9uKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGV2ZWxzKGJveGluZ19pbXB1dHRlZCRkaXZpc2lvbilcbmBgYCJ9 -->
+<pre class="r"><code>levels(boxing_imputted$division)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiIFsxXSBcImJhbnRhbVwiICAgICAgICBcImNydWlzZXJcIiAgICAgICBcImZlYXRoZXJcIiAgICAgICBcImZseVwiICAgICAgICAgICBcImhlYXZ5XCIgICAgICAgICBcImxpZ2h0XCIgICAgICAgIFxuIFs3XSBcImxpZ2h0IGZseVwiICAgICBcImxpZ2h0IGhlYXZ5XCIgICBcIm1pZGRsZVwiICAgICAgICBcIm1pbmltdW1cIiAgICAgICBcInN1cGVyIGJhbnRhbVwiICBcInN1cGVyIGZlYXRoZXJcIlxuWzEzXSBcInN1cGVyIGZseVwiICAgICBcInN1cGVyIGxpZ2h0XCIgICBcInN1cGVyIG1pZGRsZVwiICBcInN1cGVyIHdlbHRlclwiICBcIndlbHRlclwiICAgICAgIFxuIn0= -->
+<pre><code> [1] &quot;bantam&quot;        &quot;cruiser&quot;       &quot;feather&quot;       &quot;fly&quot;           &quot;heavy&quot;         &quot;light&quot;        
+ [7] &quot;light fly&quot;     &quot;light heavy&quot;   &quot;middle&quot;        &quot;minimum&quot;       &quot;super bantam&quot;  &quot;super feather&quot;
+[13] &quot;super fly&quot;     &quot;super light&quot;   &quot;super middle&quot;  &quot;super welter&quot;  &quot;welter&quot;       </code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVJeUJQVEZNZ2IyWWdZbTk0YVc1blgybHRjSFYwZEdWa1hHNU5YMkp2ZUdsdVoxOXBiWEIxZEhSbFpDQThMU0JzYlNoTFQzTWdmaUJTWldGamFDQXJJRk4wWVc1alpTQXJJRU5oY21WbGNsOXNaVzVuZEdnZ0t5QmthWFpwYzJsdmJpd2daR0YwWVNBOUlHSnZlR2x1WjE5cGJYQjFkSFJsWkNsY2JseHVjM1Z0YldGeWVTaE5YMkp2ZUdsdVoxOXBiWEIxZEhSbFpDbGNibUJnWUNKOSAtLT5cblxuYGBgclxuIyBPTFMgb2YgYm94aW5nX2ltcHV0dGVkXG5NX2JveGluZ19pbXB1dHRlZCA8LSBsbShLT3MgfiBSZWFjaCArIFN0YW5jZSArIENhcmVlcl9sZW5ndGggKyBkaXZpc2lvbiwgZGF0YSA9IGJveGluZ19pbXB1dHRlZClcblxuc3VtbWFyeShNX2JveGluZ19pbXB1dHRlZClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuIyBPTFMgb2YgYm94aW5nX2ltcHV0dGVkXG5NX2JveGluZ19pbXB1dHRlZCA8LSBsbShLT3MgfiBSZWFjaCArIFN0YW5jZSArIENhcmVlcl9sZW5ndGggKyBkaXZpc2lvbiwgZGF0YSA9IGJveGluZ19pbXB1dHRlZClcblxuc3VtbWFyeShNX2JveGluZ19pbXB1dHRlZClcbmBgYCJ9 -->
+<pre class="r"><code># OLS of boxing_imputted
+M_boxing_imputted &lt;- lm(KOs ~ Reach + Stance + Career_length + division, data = boxing_imputted)
+
+summary(M_boxing_imputted)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IEtPcyB+IFJlYWNoICsgU3RhbmNlICsgQ2FyZWVyX2xlbmd0aCArIGRpdmlzaW9uLCBcbiAgICBkYXRhID0gYm94aW5nX2ltcHV0dGVkKVxuXG5SZXNpZHVhbHM6XG4gICAgTWluICAgICAgMVEgIE1lZGlhbiAgICAgIDNRICAgICBNYXggXG4tNDkuMzM5IC0xMC41OTcgICAxLjUzMiAgMTEuNzE4ICAzNi40NDkgXG5cbkNvZWZmaWNpZW50czpcbiAgICAgICAgICAgICAgICAgICAgICBFc3RpbWF0ZSBTdGQuIEVycm9yIHQgdmFsdWUgUHIoPnx0fClcbihJbnRlcmNlcHQpICAgICAgICAgICAgMjYuMTE2NyAgICAzNi4wNjY3ICAgMC43MjQgICAgMC40NzBcblJlYWNoICAgICAgICAgICAgICAgICAgIDAuMjA1MCAgICAgMC4yMTEyICAgMC45NzEgICAgMC4zMzNcblN0YW5jZXNvdXRocGF3ICAgICAgICAgIDEuNDIwMiAgICAgMi43NTEwICAgMC41MTYgICAgMC42MDZcbkNhcmVlcl9sZW5ndGggICAgICAgICAgLTAuMjkxNiAgICAgMC4zNDc4ICAtMC44MzggICAgMC40MDNcbmRpdmlzaW9uY3J1aXNlciAgICAgICAgIDMuMzg4OCAgICAxMC4yNzUyICAgMC4zMzAgICAgMC43NDJcbmRpdmlzaW9uZmVhdGhlciAgICAgICAgLTAuNTI1OSAgICAgNi41OTQwICAtMC4wODAgICAgMC45MzdcbmRpdmlzaW9uZmx5ICAgICAgICAgICAgIDAuMjcwNiAgICAgOC4xMTAxICAgMC4wMzMgICAgMC45NzNcbmRpdmlzaW9uaGVhdnkgICAgICAgICAgMTIuODg2MyAgICAxMC4zMTcxICAgMS4yNDkgICAgMC4yMTNcbmRpdmlzaW9ubGlnaHQgICAgICAgICAgIDMuODMyOSAgICAgNi4zMjU4ICAgMC42MDYgICAgMC41NDVcbmRpdmlzaW9ubGlnaHQgZmx5ICAgICAgIDguMDc5MyAgICAgOS44NjczICAgMC44MTkgICAgMC40MTRcbmRpdmlzaW9ubGlnaHQgaGVhdnkgICAgMTIuNzc3NyAgICAxMC4yMjQ3ICAgMS4yNTAgICAgMC4yMTNcbmRpdmlzaW9ubWlkZGxlICAgICAgICAgIDEuNzY4NSAgICAgOS40ODI2ICAgMC4xODYgICAgMC44NTJcbmRpdmlzaW9ubWluaW11bSAgICAgICAgMTAuMDQzOCAgICAgOS40NDY5ICAgMS4wNjMgICAgMC4yODlcbmRpdmlzaW9uc3VwZXIgYmFudGFtICAgIDYuMjQzMyAgICAgNy4xOTM4ICAgMC44NjggICAgMC4zODdcbmRpdmlzaW9uc3VwZXIgZmVhdGhlciAgIDQuMjk4NSAgICAgNi41NzIwICAgMC42NTQgICAgMC41MTRcbmRpdmlzaW9uc3VwZXIgZmx5ICAgICAgIDQuNDM5NCAgICAgNy4yOTY0ICAgMC42MDggICAgMC41NDRcbmRpdmlzaW9uc3VwZXIgbGlnaHQgICAgIDYuMTc1OCAgICAgNi4zMDQ5ICAgMC45ODAgICAgMC4zMjlcbmRpdmlzaW9uc3VwZXIgbWlkZGxlICAgIDcuNDQ2MyAgICAgNy45OTMxICAgMC45MzIgICAgMC4zNTNcbmRpdmlzaW9uc3VwZXIgd2VsdGVyICAgIDUuNjk5MSAgICAgNy42NTY1ICAgMC43NDQgICAgMC40NThcbmRpdmlzaW9ud2VsdGVyICAgICAgICAgIDQuMjI4MSAgICAgNy4xNDA4ICAgMC41OTIgICAgMC41NTVcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDE3LjAxIG9uIDE4MSBkZWdyZWVzIG9mIGZyZWVkb21cbiAgKDk0IG9ic2VydmF0aW9ucyBkZWxldGVkIGR1ZSB0byBtaXNzaW5nbmVzcylcbk11bHRpcGxlIFItc3F1YXJlZDogIDAuMDg0NjIsXHRBZGp1c3RlZCBSLXNxdWFyZWQ6ICAtMC4wMTE0NyBcbkYtc3RhdGlzdGljOiAwLjg4MDYgb24gMTkgYW5kIDE4MSBERiwgIHAtdmFsdWU6IDAuNjA3M1xuIn0= -->
+<pre><code>
+Call:
+lm(formula = KOs ~ Reach + Stance + Career_length + division, 
+    data = boxing_imputted)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-49.339 -10.597   1.532  11.718  36.449 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)            26.1167    36.0667   0.724    0.470
+Reach                   0.2050     0.2112   0.971    0.333
+Stancesouthpaw          1.4202     2.7510   0.516    0.606
+Career_length          -0.2916     0.3478  -0.838    0.403
+divisioncruiser         3.3888    10.2752   0.330    0.742
+divisionfeather        -0.5259     6.5940  -0.080    0.937
+divisionfly             0.2706     8.1101   0.033    0.973
+divisionheavy          12.8863    10.3171   1.249    0.213
+divisionlight           3.8329     6.3258   0.606    0.545
+divisionlight fly       8.0793     9.8673   0.819    0.414
+divisionlight heavy    12.7777    10.2247   1.250    0.213
+divisionmiddle          1.7685     9.4826   0.186    0.852
+divisionminimum        10.0438     9.4469   1.063    0.289
+divisionsuper bantam    6.2433     7.1938   0.868    0.387
+divisionsuper feather   4.2985     6.5720   0.654    0.514
+divisionsuper fly       4.4394     7.2964   0.608    0.544
+divisionsuper light     6.1758     6.3049   0.980    0.329
+divisionsuper middle    7.4463     7.9931   0.932    0.353
+divisionsuper welter    5.6991     7.6565   0.744    0.458
+divisionwelter          4.2281     7.1408   0.592    0.555
+
+Residual standard error: 17.01 on 181 degrees of freedom
+  (94 observations deleted due to missingness)
+Multiple R-squared:  0.08462,   Adjusted R-squared:  -0.01147 
+F-statistic: 0.8806 on 19 and 181 DF,  p-value: 0.6073</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<p>NEITHER IS SIGNIFICANT AT ALL. NOTHING IS SIGNIFICANT.</p>
 <!-- rnb-text-end -->
 
-<div id="rmd-source-code">LS0tDQp0aXRsZTogIk9MUyByZWdyZXNzaW9uIg0Kb3V0cHV0OiBodG1sX25vdGVib29rDQotLS0NCg0KU2V0IGNvcnJlY3QgZGlyDQoNCmBgYHtyfQ0KZ2V0d2QoKQ0KYGBgDQpgYGB7cn0NCnNldHdkKCIuLi9JTkYxMzQ0LUZpbmFsLVByb2plY3QvSU5GMTM0NC1GaW5hbC1Qcm9qZWN0IikNCmBgYA0KIA0KTG9hZCBDU1ZzDQpgYGB7cn0NCmJveGluZyA8LSByZWFkLmNzdigiY2xlYW5fYm94aW5nX2RhdGFfbWlzc2luZ19kcm9wcGVkLmNzdiIsIGhlYWRlciA9IFRSVUUsIHNlcCA9ICIsIikNCg0KYm94aW5nX2ltcHV0dGVkIDwtIHJlYWQuY3N2KCJjbGVhbl9ib3hpbmdfZGF0YV9pbXB1dHRlZC5jc3YiLCBoZWFkZXIgPSBUUlVFLCBzZXAgPSAiLCIpDQoNCm5yb3coYm94aW5nKTsgbnJvdyhib3hpbmdfaW1wdXR0ZWQpDQpgYGANCg0K</div>
+<div id="rmd-source-code">LS0tDQp0aXRsZTogIk9MUyByZWdyZXNzaW9uIg0Kb3V0cHV0OiBodG1sX25vdGVib29rDQotLS0NCg0KU2V0IGNvcnJlY3QgZGlyDQoNCmBgYHtyfQ0KZ2V0d2QoKQ0KYGBgDQpgYGB7cn0NCnNldHdkKCIuLi9JTkYxMzQ0LUZpbmFsLVByb2plY3QvSU5GMTM0NC1GaW5hbC1Qcm9qZWN0IikNCmBgYA0KIA0KTG9hZCBDU1ZzDQpgYGB7cn0NCmJveGluZyA8LSByZWFkLmNzdigiY2xlYW5fYm94aW5nX2RhdGFfbWlzc2luZ19kcm9wcGVkLmNzdiIsIGhlYWRlciA9IFRSVUUsIHNlcCA9ICIsIikNCg0KYm94aW5nX2ltcHV0dGVkIDwtIHJlYWQuY3N2KCJjbGVhbl9ib3hpbmdfZGF0YV9pbXB1dHRlZC5jc3YiLCBoZWFkZXIgPSBUUlVFLCBzZXAgPSAiLCIpDQoNCm5yb3coYm94aW5nKTsgbnJvdyhib3hpbmdfaW1wdXR0ZWQpDQpgYGANCmBgYHtyfQ0KY29sbmFtZXMoYm94aW5nKQ0KYGBgDQoNCkRWID0gS09zDQpJViA9IFJlYWNoDQpDT05UUk9MID0gU3RhbmNlLCBDYXJlZXJfbGVuZ3RoLCBkaXZpc2lvbiwgc2V4LCBoZWlnaHQNCg0KYGBge3J9DQojIGNvbnZlcnQgc3RhbmNlIGRpdmlzaW9uIGFuZCBzZXggdG8gZmFjdG9yDQpib3hpbmckU3RhbmNlIDwtIGFzLmZhY3Rvcihib3hpbmckU3RhbmNlKQ0KYm94aW5nJGRpdmlzaW9uIDwtIGFzLmZhY3Rvcihib3hpbmckZGl2aXNpb24pDQoNCiMgY2hlY2sgd2hhdCBpdCBzZXQgYXMgcmVmZXJlbmNlDQpsZXZlbHMoYm94aW5nJFN0YW5jZSkNCmxldmVscyhib3hpbmckZGl2aXNpb24pDQpgYGANCmBgYHtyfQ0KIyBPTFMgb2YgYm94aW5nDQpNX2JveGluZyA8LSBsbShLT3MgfiBSZWFjaCArIFN0YW5jZSArIENhcmVlcl9sZW5ndGggKyBkaXZpc2lvbiwgZGF0YSA9IGJveGluZykNCg0Kc3VtbWFyeShNX2JveGluZykNCmBgYA0KQk9YSU5HIElNUFVUVEVEDQpgYGB7cn0NCiMgY29udmVydCBzdGFuY2UgZGl2aXNpb24gYW5kIHNleCB0byBmYWN0b3INCmJveGluZ19pbXB1dHRlZCRTdGFuY2UgPC0gYXMuZmFjdG9yKGJveGluZ19pbXB1dHRlZCRTdGFuY2UpDQpib3hpbmdfaW1wdXR0ZWQkZGl2aXNpb24gPC0gYXMuZmFjdG9yKGJveGluZ19pbXB1dHRlZCRkaXZpc2lvbikNCg0KIyBjaGVjayB3aGF0IGl0IHNldCBhcyByZWZlcmVuY2UNCmxldmVscyhib3hpbmdfaW1wdXR0ZWQkU3RhbmNlKQ0KbGV2ZWxzKGJveGluZ19pbXB1dHRlZCRkaXZpc2lvbikNCmBgYA0KYGBge3J9DQojIE9MUyBvZiBib3hpbmdfaW1wdXR0ZWQNCk1fYm94aW5nX2ltcHV0dGVkIDwtIGxtKEtPcyB+IFJlYWNoICsgU3RhbmNlICsgQ2FyZWVyX2xlbmd0aCArIGRpdmlzaW9uLCBkYXRhID0gYm94aW5nX2ltcHV0dGVkKQ0KDQpzdW1tYXJ5KE1fYm94aW5nX2ltcHV0dGVkKQ0KYGBgDQpORUlUSEVSIElTIFNJR05JRklDQU5UIEFUIEFMTC4gTk9USElORyBJUyBTSUdOSUZJQ0FOVC4NCg0K</div>
 
 
 
