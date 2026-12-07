@@ -26,7 +26,7 @@ colnames(boxing)
 
 DV = KOs
 IV = Reach
-CONTROL = Stance, Career_length, division, sex, height
+CONTROL = Stance, Career_length, division
 
 ```{r}
 # convert stance division and sex to factor
@@ -39,7 +39,7 @@ levels(boxing$division)
 ```
 ```{r}
 # OLS of boxing
-M_boxing <- lm(KOs ~ Reach + Stance + Career_length + division, data = boxing)
+M_boxing <- lm(KOs ~ Reach + Stance + Career_length + division + Height, data = boxing)
 
 summary(M_boxing)
 ```
@@ -55,7 +55,7 @@ levels(boxing_imputted$division)
 ```
 ```{r}
 # OLS of boxing_imputted
-M_boxing_imputted <- lm(KOs ~ Reach_imp + Stance + Career_length + division, data = boxing_imputted)
+M_boxing_imputted <- lm(KOs ~ Reach_imp + Stance + Career_length + division + Height, data = boxing_imputted)
 
 summary(M_boxing_imputted)
 ```
