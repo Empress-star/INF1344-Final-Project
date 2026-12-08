@@ -1,0 +1,83 @@
+---
+title: "OLS regression"
+output: html_notebook
+---
+
+Set correct dir
+
+```{r}
+getwd()
+```
+```{r}
+setwd("../INF1344-Final-Project/INF1344-Final-Project")
+```
+ 
+Load CSVs
+```{r}
+boxing <- read.csv("clean_boxing_data_missing_dropped.csv", header = TRUE, sep = ",")
+
+boxing_imputted <- read.csv("clean_boxing_data_imputted.csv", header = TRUE, sep = ",")
+
+nrow(boxing); nrow(boxing_imputted)
+```
+```{r}
+colnames(boxing)
+```
+
+DV = KOs
+IV = Reach
+CONTROL = Stance, Career_length, division
+
+```{r}
+# convert stance division and sex to factor
+boxing$Stance <- as.factor(boxing$Stance)
+boxing$division <- as.factor(boxing$division)
+
+# check what it set as reference
+levels(boxing$Stance)
+levels(boxing$division)
+```
+```{r}
+# OLS of boxing
+M_boxing <- lm(KOs ~ Reach + Stance + Career_length + division + Height, data = boxing)
+
+summary(M_boxing)
+```
+BOXING IMPUTTED
+```{r}
+# convert stance division and sex to factor
+boxing_imputted$Stance <- as.factor(boxing_imputted$Stance)
+boxing_imputted$division <- as.factor(boxing_imputted$division)
+
+# check what it set as reference
+levels(boxing_imputted$Stance)
+levels(boxing_imputted$division)
+```
+```{r}
+# OLS of boxing_imputted
+M_boxing_imputted <- lm(KOs ~ Reach_imp + Stance + Career_length + division + Height, data = boxing_imputted)
+
+summary(M_boxing_imputted)
+```
+NEITHER IS SIGNIFICANT AT ALL. NOTHING IS SIGNIFICANT.
+
+# I just made a copy of Tsui's part in case I fuck it up To work on the multicolinearity stuff
+
+install.packages("car")
+library(car)
+
+# VIF
+vif(M_boxing)
+
+# Tolerance
+vif_results <- vif(M_boxing)
+
+# Extract adjusted GVIF
+adjusted_vif <- vif_results[, 3]
+
+# Calculate tolerance
+tolerance <- 1 / adjusted_vif
+
+# Display results
+tolerance
+
