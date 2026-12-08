@@ -1,0 +1,135 @@
+---
+title: "1344_Final_Urooj"
+author: "Urooj"
+date: "2026-12-01"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+dropped <- read.csv("clean_boxing_data_missing_dropped.csv")
+
+nrow(dropped)
+```
+
+```{r}
+dropped$Debut_year <- as.numeric(substr(dropped$Debut, 1, 4))
+```
+
+
+
+```{r}
+# Knockout percentage
+mean(dropped$KOs)
+sd(dropped$KOs)
+range(dropped$KOs)
+
+# Reach (cm)
+mean(dropped$Reach)
+sd(dropped$Reach)
+range(dropped$Reach)
+
+# Height (cm)
+mean(dropped$Height)
+sd(dropped$Height)
+range(dropped$Height)
+
+# Career length
+mean(dropped$Career_length)
+sd(dropped$Career_length)
+range(dropped$Career_length)
+```
+```{r}
+# Division
+table(dropped$division)
+round(100 * prop.table(table(dropped$division)), 1)
+
+# Stance
+table(dropped$Stance)
+round(100 * prop.table(table(dropped$Stance)), 1)
+```
+```{r}
+hist(dropped$KOs,
+     main = "Distribution of Knockout Percentage",
+     xlab = "Knockout Percentage (%)",
+     ylab = "Frequency")
+
+hist(dropped$Reach,
+     main = "Distribution of Reach",
+     xlab = "Reach (cm)",
+     ylab = "Frequency")
+
+hist(dropped$Height,
+     main = "Distribution of Height",
+     xlab = "Height (cm)",
+     ylab = "Frequency")
+
+hist(dropped$Career_length,
+     main = "Distribution of Career Length",
+     xlab = "Career Length (years)",
+     ylab = "Frequency")
+```
+
+```{r}
+hist(dropped$Reach,
+     main = "Distribution of Reach",
+     xlab = "Reach (cm)",
+     ylab = "Frequency")
+```
+```{r}
+par(mfrow = c(2, 2))
+
+hist(dropped$KOs,
+     main = "Knockout Percentage",
+     xlab = "Knockout Percentage (%)",
+     ylab = "Frequency")
+
+hist(dropped$Reach,
+     main = "Reach",
+     xlab = "Reach (cm)",
+     ylab = "Frequency")
+
+hist(dropped$Height,
+     main = "Height",
+     xlab = "Height (cm)",
+     ylab = "Frequency")
+
+hist(dropped$Career_length,
+     main = "Career Length",
+     xlab = "Career Length (years)",
+     ylab = "Frequency")
+```
+```{r}
+barplot(table(dropped$division),
+        horiz = TRUE,
+        las = 1,
+        main = "Boxing Division",
+        xlab = "Number of Boxers")
+```
+```{r}
+barplot(table(dropped$Stance),
+        main = "Boxing Stance",
+        xlab = "Stance",
+        ylab = "Number of Boxers")
+```
+```{r}
+par(mfrow = c(1, 2), mar = c(5, 9, 4, 2))
+
+barplot(table(dropped$division),
+        horiz = TRUE,
+        las = 1,
+        cex.names = 0.65,
+        main = "Boxing Division",
+        xlab = "Number of Boxers")
+
+barplot(table(dropped$Stance),
+        main = "Boxing Stance",
+        xlab = "Stance",
+        ylab = "Number of Boxers")
+
+par(mfrow = c(1, 1))
+```
+
